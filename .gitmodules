@@ -1,0 +1,12 @@
+[submodule "libs/libsodium"]
+	path = libs/libsodium
+	url = https://github.com/jedisct1/libsodium.git
+[submodule "libs/openssl"]
+	path = libs/openssl
+	url = https://github.com/openssl/openssl.git
+[submodule "libs/botan"]
+	path = libs/botan
+	url = https://github.com/randombit/botan.git
+[submodule "libs/mbedtls"]
+	path = libs/mbedtls
+	url = https://github.com/Mbed-TLS/mbedtls.git
