@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+Mixed by design: libsodium (autotools or its CMake/msvc flows), mbedTLS (CMake), Botan (its own configure.py + make), OpenSSL (Perl Configure + make). Provision Perl and a host C compiler before anything.
+
+## Build order (against the pinned references)
+1. `libs/libsodium` (the modern baseline). 2. `libs/mbedtls`. 3. `libs/botan` (`python3 configure.py && make`). 4. `libs/openssl` last (`./Configure && make`) — it is the compatibility reference, not the base.
+
+## Entry points
+Per library in-tree defaults as above; never hand-edit a generated build file — configuration flags only.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's known-answer tests green (libsodium's test suite, mbedTLS self-tests, Botan's KATs, `make test` for OpenSSL). 3. Cross-implementation vectors: the same AES-GCM and SHA-256 test vectors through all four, byte-identical outputs required. Handle all key material in verification as test-only data.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
